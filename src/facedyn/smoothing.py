@@ -155,25 +155,32 @@ def plot_smoothing_comparison(
         smoothed_column = f"smth_{column}"
 
     video_data = df[df[group_col] == video_filename].sort_values(frame_col)
-    raw_color, smoothed_color = "#009E73", "#D55E00"
+    raw_color, smoothed_color = "#1E293B", "#D55E00"
 
     if mode == "overlay":
         if ax is None:
             _, ax = plt.subplots()
+        x = video_data[frame_col]
+        # Draw the raw trace as a crisp thin solid line on top of a thicker,
+        # semi-transparent solid smoothed ribbon so high-frequency jitter stays
+        # sharp while the unbroken smoothed curve remains clearly visible.
         ax.plot(
-            video_data[frame_col],
+            x,
             video_data[column],
             color=raw_color,
-            alpha=0.6,
-            linewidth=1,
+            alpha=0.9,
+            linewidth=0.8,
             label="Raw",
+            zorder=3,
         )
         ax.plot(
-            video_data[frame_col],
+            x,
             video_data[smoothed_column],
             color=smoothed_color,
-            linewidth=1.5,
+            alpha=0.55,
+            linewidth=2.2,
             label="Smoothed",
+            zorder=2,
         )
         ax.set_xlabel(frame_col)
         ax.set_ylabel(column)

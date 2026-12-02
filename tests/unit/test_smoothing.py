@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from facedyn.smoothing import RollingSmoother
+from facedyn.smoothing import RollingSmoother, plot_smoothing_comparison
 
 
 def naive_left_rolling_mean_extend(values: list[float], k: int) -> list[float]:
@@ -100,3 +100,58 @@ def test_explicit_columns_override_pattern():
     out = RollingSmoother(window=2, columns=["custom_signal"]).fit_transform(df)
 
     assert "smth_custom_signal" in out.columns
+
+
+def test_plot_smoothing_comparison_overlay_distinguishes_lines():
+    matplotlib = pytest.importorskip("matplotlib")
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    df = pd.DataFrame(
+        {
+            "video_filename": ["v1"] * 8,
+            "frame": list(range(1, 9)),
+            "AU01_r": [0.0, 0.2, 1.5, 1.2, 1.6, 1.3, 0.1, 0.0],
+        }
+    )
+    smoothed = RollingSmoother(window=3).fit_transform(df)
+
+    fig, ax = plt.subplots()
+    try:
+        out_ax = plot_smoothing_comparison(smoothed, "AU01_r", "v1", mode="overlay", ax=ax)
+        assert out_ax is ax
+        lines = {line.get_label(): line for line in ax.get_lines()}
+        assert set(lines) == {"Raw", "Smoothed"}
+        # Raw sits on top as a thin crisp solid line; Smoothed is a wider
+        # semi-transparent solid line underneath so neither obscures the other.
+        assert lines["Raw"].get_linewidth() < lines["Smoothed"].get_linewidth()
+        assert lines["Raw"].get_zorder() > lines["Smoothed"].get_zorder()
+        assert not lines["Raw"].is_dashed()
+        assert not lines["Smoothed"].is_dashed()
+        assert lines["Smoothed"].get_alpha() is not None and lines["Smoothed"].get_alpha() < 0.8
+    finally:
+        plt.close(fig)
+
+
+def test_plot_smoothing_comparison_stacked_and_invalid_mode():
+    matplotlib = pytest.importorskip("matplotlib")
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    df = pd.DataFrame(
+        {
+            "video_filename": ["v1"] * 4,
+            "frame": [1, 2, 3, 4],
+            "AU01_r": [0.0, 1.0, 0.5, 0.0],
+        }
+    )
+    smoothed = RollingSmoother(window=2).fit_transform(df)
+
+    axes = plot_smoothing_comparison(smoothed, "AU01_r", "v1", mode="stacked")
+    try:
+        assert len(axes) == 2
+    finally:
+        plt.close(axes[0].figure)
+
+    with pytest.raises(ValueError, match="mode must be"):
+        plot_smoothing_comparison(smoothed, "AU01_r", "v1", mode="side_by_side")
