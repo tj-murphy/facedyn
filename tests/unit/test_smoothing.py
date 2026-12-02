@@ -128,7 +128,9 @@ def test_plot_smoothing_comparison_overlay_distinguishes_lines():
         assert lines["Raw"].get_zorder() > lines["Smoothed"].get_zorder()
         assert not lines["Raw"].is_dashed()
         assert not lines["Smoothed"].is_dashed()
-        assert lines["Smoothed"].get_alpha() is not None and lines["Smoothed"].get_alpha() < 0.8
+        smoothed_alpha = lines["Smoothed"].get_alpha()
+        assert smoothed_alpha is not None
+        assert smoothed_alpha < 0.8
     finally:
         plt.close(fig)
 

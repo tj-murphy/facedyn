@@ -378,6 +378,7 @@ def test_plot_nmf_basis_heatmap_marks_representative_aus_by_default():
     matplotlib = pytest.importorskip("matplotlib")
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+
     from facedyn.nmf import plot_nmf_basis_heatmap
 
     df = make_low_rank_df(n_features=6)
@@ -399,6 +400,7 @@ def test_plot_nmf_basis_heatmap_mark_representative_false_omits_stars():
     matplotlib = pytest.importorskip("matplotlib")
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+
     from facedyn.nmf import plot_nmf_basis_heatmap
 
     df = make_low_rank_df(n_features=6)
