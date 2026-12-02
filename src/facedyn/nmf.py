@@ -681,6 +681,7 @@ def plot_nmf_basis_heatmap(
     labels: list[str] | None = None,
     ax=None,
     cmap: str = "Blues",
+    mark_representative: bool = True,
     save_path: str | Path | None = None,
     output_dir: str | Path = ".",
     dpi: int = 300,
@@ -714,6 +715,11 @@ def plot_nmf_basis_heatmap(
     cmap : str, default "Blues"
         Matplotlib colormap name. The default is a sequential blue scale,
         matching the R figure's ``colorRampPalette(brewer.pal(6, "Blues"))``.
+    mark_representative : bool, default True
+        Mark each component's highest-loading feature (the AU selected by
+        :class:`~facedyn.representative_aus.RepresentativeAUSelector`) with
+        a star marker. Set to False when using component activations
+        directly rather than representative AUs.
     save_path : str or pathlib.Path, optional
         Filename to save the figure to. Format is inferred from the
         extension. Not saved if ``None``.
@@ -751,7 +757,22 @@ def plot_nmf_basis_heatmap(
     ax.set_yticks(range(len(row_labels)))
     ax.set_yticklabels(row_labels)
 
+    if mark_representative:
+        rep_rows = decomposer.components_.argmax(axis=1)
+        ax.scatter(
+            range(len(col_labels)),
+            rep_rows,
+            marker="*",
+            s=85,
+            color="white",
+            edgecolors="#1E293B",
+            linewidths=0.45,
+            zorder=4,
+        )
+
     cbar_label = "loading (min-max normalised per component)" if normalize else "loading"
+    if mark_representative:
+        cbar_label += " (* = representative AU)"
     ax.figure.colorbar(im, ax=ax, label=cbar_label)
 
     ax.set_title("Basis Matrix (W)" + (" - Normalised" if normalize else ""))

@@ -374,6 +374,43 @@ def test_plot_nmf_basis_heatmap_accepts_custom_labels():
     assert [t.get_text() for t in ax.get_yticklabels()] == custom_labels
 
 
+def test_plot_nmf_basis_heatmap_marks_representative_aus_by_default():
+    matplotlib = pytest.importorskip("matplotlib")
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from facedyn.nmf import plot_nmf_basis_heatmap
+
+    df = make_low_rank_df(n_features=6)
+    decomposer = NMFDecomposer(n_components=3, random_state=0).fit(df)
+
+    ax = plot_nmf_basis_heatmap(decomposer)
+    try:
+        assert len(ax.collections) == 1
+        offsets = ax.collections[0].get_offsets()
+        expected_cols = np.arange(3)
+        expected_rows = decomposer.components_.argmax(axis=1)
+        assert np.array_equal(offsets[:, 0], expected_cols)
+        assert np.array_equal(offsets[:, 1], expected_rows)
+    finally:
+        plt.close(ax.figure)
+
+
+def test_plot_nmf_basis_heatmap_mark_representative_false_omits_stars():
+    matplotlib = pytest.importorskip("matplotlib")
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from facedyn.nmf import plot_nmf_basis_heatmap
+
+    df = make_low_rank_df(n_features=6)
+    decomposer = NMFDecomposer(n_components=3, random_state=0).fit(df)
+
+    ax = plot_nmf_basis_heatmap(decomposer, mark_representative=False)
+    try:
+        assert len(ax.collections) == 0
+    finally:
+        plt.close(ax.figure)
+
+
 def make_blocky_df(
     n_per_block: int = 30,
     n_blocks: int = 3,
