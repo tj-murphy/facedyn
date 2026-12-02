@@ -21,7 +21,9 @@ pip install facedyn[viz]     # + matplotlib, for the plot_* functions
 ## Applications
 
 - **Emotion expression** (happy / sad / angry, repeated measures with
-  participant grouping): the worked example in the methods paper (in prep).
+  participant grouping): the worked example in the accompanying methodology
+  article (submitted to *Affective Science*); full walkthrough notebooks are in
+  [`examples/`](examples/).
 - **Deepfake detection** (real / fake, matched pairs): Murphy, Cook & Cuve
   (in prep). facedyn began as the Python port of this study's R analysis.
   Regression tests still check the binary path against that analysis's
@@ -31,10 +33,10 @@ pip install facedyn[viz]     # + matplotlib, for the plot_* functions
 
 | Stage | What it does | Main API |
 |---|---|---|
-| **Smoothing** | Rolling mean per video, edge-extended | `RollingSmoother` |
+| **Smoothing** | Rolling mean per video, edge-extended, with overlay check | `RollingSmoother`, `plot_smoothing_comparison` |
 | **Splitting** | Train/test and CV groups that keep a participant (or a matched pair) on one side | `group_train_test_split`, `groups_from_column`, `group_report`, `paired_train_test_split`, `pair_groups` |
 | **Normalisation** | Z-score plus the non-negativity shift NMF needs | `ZScoreShiftNormalizer` |
-| **Dimensionality reduction** | NMF, with rank selection and reconstruction diagnostics | `NMFDecomposer`, `nmf_rank_cv_sweep`, `nmf_cophenetic_correlation` |
+| **Dimensionality reduction** | NMF, rank selection, basis heatmaps, face maps, and reconstruction diagnostics | `NMFDecomposer`, `nmf_rank_cv_sweep`, `nmf_cophenetic_correlation`, `nmf_reconstruction_r2_per_au`, `plot_nmf_basis_heatmap`, `plot_nmf_face_maps` |
 | **Representative AUs** | Keep the top-loading AU per component | `RepresentativeAUSelector` |
 | **Feature extraction** | 31 interpretable features per series, or bridge to another package | `TimeSeriesFeatureExtractor`, `RFeatureExtractor`, `CallableFeatureExtractor` |
 | **Feature cleanup** | NaN/Inf/zero-variance report, then optional imputation | `feature_diagnostics`, `FeatureCleaner` |
@@ -103,6 +105,23 @@ For matched-pairs data, build the groups with `pair_groups` (or
 `pair_groups_from_filenames`) and pass them as `groups`. If you already have
 a feature table that nothing has been fitted to, `cross_validate_grouped`
 cross-validates it directly.
+
+## Tutorials and worked example
+
+A five-part interactive tutorial series in [`examples/`](examples/) walks
+through the complete workflow on the public Cuve et al. (2026) facial emotion
+dataset (456 videos, 42 participants, posed and spoken conditions), reproducing
+the figures, tables, evaluation pitfall experiments, and 13-item reporting
+checklist from the accompanying article:
+
+1. [`01_data_preparation_and_splitting.ipynb`](examples/01_data_preparation_and_splitting.ipynb) — frame auditing, smoothing overlays (`plot_smoothing_comparison(..., mode="overlay")`), and participant grouped splitting.
+2. [`02_nmf_facial_synergies.ipynb`](examples/02_nmf_facial_synergies.ipynb) — NMF rank diagnostics, starred basis heatmaps (`plot_nmf_basis_heatmap(..., mark_representative=True)`), face maps, and per-AU reconstruction $R^2$.
+3. [`03_classification_and_interpretation.ipynb`](examples/03_classification_and_interpretation.ipynb) — fold-internal `cross_validate_pipeline()`, comparator baselines, ROC/confusion plots, Boruta stability clusters, and CV-averaged ALE.
+4. [`04_evaluation_pitfalls.ipynb`](examples/04_evaluation_pitfalls.ipynb) — 2 × 2 data leakage comparison, 200-seed single-split variance vs repeated OOF CV, and duration shortcut audit.
+5. [`05_reporting_checklist.ipynb`](examples/05_reporting_checklist.ipynb) — programmatic assembly of the 13-item software agnostic reporting checklist.
+
+See [`examples/README.md`](examples/README.md) for environment setup, data
+download instructions, and caching options.
 
 ## Scope
 

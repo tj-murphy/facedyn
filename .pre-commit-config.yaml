@@ -1,8 +1,9 @@
 # Run on every commit after `pre-commit install`; run on everything with
 # `pre-commit run --all-files`. Hooks that modify files come before hooks
 # that only check. Bump the pinned revisions with `pre-commit autoupdate`.
-# The R-validation fixtures are reference output and stay byte-for-byte.
-exclude: ^tests/validation/fixtures/
+# The R-validation fixtures stay byte-for-byte; tutorial notebooks in examples/
+# embed rendered output figures (>1 MB) and are kept verbatim.
+exclude: ^(tests/validation/fixtures/|examples/)
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks

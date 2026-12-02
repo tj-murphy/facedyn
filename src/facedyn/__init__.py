@@ -14,7 +14,7 @@ original R analysis" or "the deepfake study" mean that work. It is kept as
 a validated reference, not as the package's scope.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 from facedyn.au_labels import humanise_au_label, humanise_au_labels, humanise_feature_label
 from facedyn.classifiers import (
@@ -75,10 +75,18 @@ from facedyn.nmf import (
     nmf_cophenetic_correlation,
     nmf_rank_cv_sweep,
     nmf_rank_mse_sweep,
+    nmf_reconstruction_error,
+    nmf_reconstruction_r2_per_au,
+    plot_nmf_basis_heatmap,
+    plot_nmf_cophenetic_correlation,
+    plot_nmf_rank_cv,
+    plot_nmf_reconstruction,
+    plot_nmf_reconstruction_extremes,
+    plot_nmf_reconstruction_r2_bar,
 )
 from facedyn.normalisation import ZScoreShiftNormalizer
 from facedyn.representative_aus import RepresentativeAUSelector, select_representative_aus
-from facedyn.smoothing import RollingSmoother
+from facedyn.smoothing import RollingSmoother, plot_smoothing_comparison
 from facedyn.splitting import (
     RepeatedStratifiedGroupKFold,
     group_report,
@@ -139,6 +147,8 @@ __all__ = [
     "nmf_cophenetic_correlation",
     "nmf_rank_cv_sweep",
     "nmf_rank_mse_sweep",
+    "nmf_reconstruction_error",
+    "nmf_reconstruction_r2_per_au",
     "oob_permutation_importance",
     "pair_group_report",
     "pair_groups",
@@ -153,10 +163,17 @@ __all__ = [
     "plot_decision_boundary",
     "plot_feature_clusters",
     "plot_feature_effect",
+    "plot_nmf_basis_heatmap",
+    "plot_nmf_cophenetic_correlation",
     "plot_nmf_face_maps",
+    "plot_nmf_rank_cv",
+    "plot_nmf_reconstruction",
+    "plot_nmf_reconstruction_extremes",
+    "plot_nmf_reconstruction_r2_bar",
     "plot_probability_distributions",
     "plot_roc_curves",
     "plot_roc_ovr",
+    "plot_smoothing_comparison",
     "plot_threshold_sweep",
     "reshape_to_wide",
     "roc_auc_delong_ci",

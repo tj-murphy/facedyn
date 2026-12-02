@@ -58,3 +58,10 @@ smoothing_diagnostic.png
 
 # Other
 _*/
+
+# Local outputs/data generated when running tutorial notebooks in examples/
+examples/outputs/
+examples/data/
+examples/cache/
+examples/results/
+examples/figures/

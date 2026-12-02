@@ -6,7 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
+
+- Top-level package re-exports for smoothing and NMF diagnostics (`plot_smoothing_comparison`, `nmf_reconstruction_error`, `nmf_reconstruction_r2_per_au`, `plot_nmf_basis_heatmap`, `plot_nmf_cophenetic_correlation`, `plot_nmf_rank_cv`, `plot_nmf_reconstruction`, `plot_nmf_reconstruction_extremes`, `plot_nmf_reconstruction_r2_bar`), matching the main API summary in the accompanying methodology article.
+- Five-part worked-example tutorial notebook series and user guide in `examples/`, plus `CITATION.cff` citation metadata for GitHub and Zenodo.
 
 - Participant-level grouping for repeated-measures data, where the participant (not the video) is the unit of independence and sessions nest within participant:
   - `group_train_test_split(..., group_col=None)`: pass e.g. `group_col="participant"` to keep all of a participant's videos on one side of the split. `train_size` is then a fraction of participants. The default (`None`) behaves exactly as before.
