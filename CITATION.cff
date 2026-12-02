@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+title: "facedyn: Interpretable, leakage-aware classification of facial Action Unit dynamics"
+message: "If you use facedyn in your research, please cite both the software release and the accompanying methodology article."
+type: software
+version: "1.1.0"
+date-released: "2026-12-02"
+license: MIT
+repository-code: "https://github.com/tj-murphy/facedyn"
+url: "https://github.com/tj-murphy/facedyn"
+abstract: >-
+  An open-source Python package for interpretable, leakage-aware classification
+  of facial Action Unit (AU) time series. Built on scikit-learn, facedyn
+  enforces grouped splitting and fold-internal refitting across normalisation,
+  non-negative matrix factorisation (NMF), optional representative AU selection,
+  31 named time series features, repeated Boruta stability selection with
+  correlated feature clustering, and cross-validation averaged accumulated local
+  effects (ALE).
+keywords:
+  - facial action units
+  - facial dynamics
+  - affective science
+  - artificial intelligence
+  - interpretable machine learning
+  - time series classification
+  - data leakage
+  - cross-validation
+  - OpenFace
+authors:
+  - family-names: Murphy
+    given-names: Timothy Joseph
+    affiliation: "University of Birmingham; University of Bristol"
+    email: "tim.murphy@bristol.ac.uk"
+  - family-names: Cook
+    given-names: Jennifer
+    affiliation: "University of Birmingham"
+  - family-names: Cuve
+    given-names: Hélio Clemente José
+    affiliation: "University of Bristol"
+preferred-citation:
+  type: article
+  title: "facedyn: Interpretable, Leakage-Aware Classification of Facial Action Unit Dynamics"
+  authors:
+    - family-names: Murphy
+      given-names: Timothy Joseph
+    - family-names: Cook
+      given-names: Jennifer
+    - family-names: Cuve
+      given-names: Hélio Clemente José
+  journal: "Affective Science"
+  year: 2026
+  notes: "Manuscript submitted for publication."
