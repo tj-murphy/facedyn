@@ -22,7 +22,7 @@ pip install facedyn[viz]     # + matplotlib, for the plot_* functions
 
 - **Emotion expression** (happy / sad / angry, repeated measures with
   participant grouping): the worked example in the accompanying methodology
-  article (submitted to *Affective Science*); full walkthrough notebooks are in
+  article. Full walkthrough notebooks are in
   [`examples/`](examples/).
 - **Deepfake detection** (real / fake, matched pairs): Murphy, Cook & Cuve
   (in prep). facedyn began as the Python port of this study's R analysis.
