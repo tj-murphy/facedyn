@@ -7,9 +7,9 @@ date. The reasons for each choice are in ../analysis_plan.md.
 """
 
 CONFIG = {
-    # --- Which data (plan section 2.1) ---
-    "conditions": ["posed", "spoken"],  # spoken2 stays locked until notebook 07
-    "emotions": ["angry", "happy", "sad"],  # neutral dropped: posed has none
+    # --- Which data ---
+    "conditions": ["posed", "spoken"],  # primary posed and spoken conditions
+    "emotions": ["angry", "happy", "sad"],  # shared three-class emotion set
     "min_tracking_success": 0.90,  # a video needs a face found in at least 90% of frames
     # --- Cleaning the frames (plan section 2.2) ---
     "min_confidence": 0.90,  # frames the tracker was less sure about are filled in

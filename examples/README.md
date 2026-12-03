@@ -4,7 +4,7 @@ This folder contains a five-part tutorial series accompanying the methodology ar
 
 > Murphy, T. J., Cook, J., & Cuve, H. C. J. (2026). *`facedyn`: Interpretable, leakage-aware classification of facial Action Unit dynamics.* Manuscript submitted to *Affective Science*.
 
-Each notebook is written as a self-contained walkthrough that both **teaches how `facedyn` works** and **reproduces the analyses, figures, and reporting checklist** from the worked example on the Cuve et al. (2026) emotion dataset (456 OpenFace 2.0 videos from 42 participants conveying anger, happiness, and sadness across posed and spoken conditions).
+Each notebook is written as a self-contained walkthrough that both teaches how `facedyn` works and reproduces the analyses, figures, and reporting checklist from the worked example on the Cuve et al. (2026) emotion dataset (456 OpenFace 2.0 videos from 42 participants conveying anger, happiness, and sadness across posed and spoken conditions).
 
 ## Notebook Overview
 
@@ -31,7 +31,7 @@ Run the notebooks in numerical order. Each notebook reads shared settings from `
    pip install "facedyn[viz]>=1.1.0"
    ```
 3. **Obtain the processed AU dataset**:
-   Download `cuve2026_au_frames.csv.gz` from the project OSF repository (link in the published article) and place it in `examples/data/`.
+   Download `cuve2026_au_frames.csv.gz` from the accompanying Zenodo archive (link in the published article; the 456 original per-video OpenFace CSVs from Cuve et al., 2026 are also publicly archived at https://osf.io/3nzk7/) and place it in `examples/data/`.
 4. **Launch JupyterLab and run notebooks 01 to 05 in order**:
    ```bash
    jupyter lab
